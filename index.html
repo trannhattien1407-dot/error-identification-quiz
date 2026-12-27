@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Error Identification Quiz — Luyện Tìm Lỗi Sai Tiếng Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-back" class="icon-btn hidden" aria-label="Quay lại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-badge">A/B/C/D</span>
+          <span class="brand-title" id="header-title">Error Quiz</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-theme" class="icon-btn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="screen-home" class="screen">
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="hero-eyebrow">LUYỆN TẬP TRẮC NGHIỆM</p>
+            <h1>Error Identification</h1>
+            <p class="hero-desc">381 câu tìm lỗi sai kèm giải thích chi tiết &amp; cách sửa chuẩn ngữ pháp.</p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-total-done">0</span>
+            <span class="stat-label">Đã làm</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-accuracy">0%</span>
+            <span class="stat-label">Chính xác</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-best-streak">0</span>
+            <span class="stat-label">Chuỗi cao nhất</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Modes -->
+      <section class="section-block">
+        <h2 class="section-title">Chế độ chơi nhanh</h2>
+        <div class="quick-grid">
+          <button id="btn-random-20" class="quick-card primary">
+            <span class="quick-emoji">🎲</span>
+            <div>
+              <strong>Mix Ngẫu Nhiên</strong>
+              <span>20 câu tổng hợp các dạng</span>
+            </div>
+          </button>
+          <button id="btn-review-wrong" class="quick-card warning">
+            <span class="quick-emoji">🎯</span>
+            <div>
+              <strong>Ôn Câu Làm Sai</strong>
+              <span id="wrong-count-label">0 câu cần ôn lại</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Exercise List -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Bộ đề theo bài</h2>
+          <label class="shuffle-toggle">
+            <input type="checkbox" id="chk-shuffle" />
+            <span>Trộn câu</span>
+          </label>
+        </div>
+        <div id="set-list" class="set-list"></div>
+      </section>
+    </main>
+
+    <!-- QUIZ SCREEN -->
+    <main id="screen-quiz" class="screen hidden">
+      <div class="quiz-hud">
+        <div class="hud-row">
+          <span class="hud-progress-text" id="quiz-progress-text">Câu 1 / 50</span>
+          <div class="hud-badges">
+            <span class="badge streak" id="quiz-streak">🔥 0</span>
+            <span class="badge score" id="quiz-score">0 đ</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <div class="question-meta">
+          <span class="q-id-tag" id="quiz-q-id">1.1-1</span>
+          <span class="q-hint">Chọn phần gạch chân cần sửa</span>
+        </div>
+        <p class="question-sentence" id="quiz-sentence"></p>
+      </article>
+
+      <div class="options-grid" id="quiz-options"></div>
+
+      <!-- Feedback Drawer -->
+      <section id="quiz-feedback" class="feedback-card hidden">
+        <div class="feedback-header" id="feedback-header">
+          <span class="feedback-status" id="feedback-status"></span>
+          <span class="feedback-answer" id="feedback-answer"></span>
+        </div>
+        <div class="correction-box">
+          <span class="correction-label">Cách sửa:</span>
+          <strong class="correction-text" id="feedback-correction"></strong>
+        </div>
+        <p class="explanation-text" id="feedback-explanation"></p>
+      </section>
+
+      <div class="sticky-footer hidden" id="quiz-footer">
+        <button id="btn-next" class="btn-primary btn-full">Câu tiếp theo →</button>
+      </div>
+    </main>
+
+    <!-- RESULT SCREEN -->
+    <main id="screen-result" class="screen hidden">
+      <section class="result-hero">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h2 id="result-title">Hoàn thành!</h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span class="metric-num" id="res-correct">0/0</span>
+            <span class="metric-lbl">Đúng</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num" id="res-accuracy">0%</span>
+            <span class="metric-lbl">Tỉ lệ</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num" id="res-streak">0</span>
+            <span class="metric-lbl">Max Streak</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry-wrong" class="btn-warning hidden">Ôn lại câu sai</button>
+          <button id="btn-retry-all" class="btn-secondary">Làm lại bộ này</button>
+          <button id="btn-home" class="btn-primary">Về trang chủ</button>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Chi tiết đáp án</h2>
+          <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">Tất cả</button>
+            <button class="tab-btn" data-filter="wrong">Chỉ câu sai</button>
+          </div>
+        </div>
+        <div id="result-review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Data sets -->
+  <script src="data/ex1_1.js"></script>
+  <script src="data/ex1_2.js"></script>
+  <script src="data/ex1_3.js"></script>
+  <script src="data/ex1_4.js"></script>
+  <script src="data/ex1_5.js"></script>
+  <script src="data/ex1_6.js"></script>
+  <script src="data/ex1_7.js"></script>
+  <script src="data/bonus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
